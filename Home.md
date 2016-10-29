@@ -16,72 +16,72 @@ accepted
 
 Method def even evaluates on call and creates new function every time (new instance of Function1).
 
-def even: Int => Boolean = _ % 2 == 0
-even eq even
-//Boolean = false
+`def even: Int => Boolean = _ % 2 == 0`
+`even eq even`
+`//Boolean = false`
 
-val even: Int => Boolean = _ % 2 == 0
-even eq even
-//Boolean = true
+`val even: Int => Boolean = _ % 2 == 0`
+`even eq even`
+`//Boolean = true`
 
 With def you can get new function on every call:
 
-val test: () => Int = {
-  val r = util.Random.nextInt
-  () => r
-}
+`val test: () => Int = {`
+  `val r = util.Random.nextInt`
+  `() => r`
+`}`
 
-test()
-// Int = -1049057402
-test()
-// Int = -1049057402 - same result
+`test()`
+`// Int = -1049057402`
+`test()`
+`// Int = -1049057402 - same result`
 
-def test: () => Int = {
-  val r = util.Random.nextInt
-  () => r
-}
+`def test: () => Int = {`
+  `val r = util.Random.nextInt`
+  `() => r`
+`}`
 
-test()
-// Int = -240885810
-test()
-// Int = -1002157461 - new result
+`test()`
+`// Int = -240885810`
+`test()`
+`// Int = -1002157461 - new result`
 
 val evaluates when defined, def - when called:
 
-scala> val even: Int => Boolean = ???
-scala.NotImplementedError: an implementation is missing
+`scala> val even: Int => Boolean = ???`
+`scala.NotImplementedError: an implementation is missing`
 
-scala> def even: Int => Boolean = ???
-even: Int => Boolean
+`scala> def even: Int => Boolean = ???`
+`even: Int => Boolean`
 
-scala> even
-scala.NotImplementedError: an implementation is missing
+`scala> even`
+`scala.NotImplementedError: an implementation is missing`
 
 Note that there is a third option: lazy val.
 
 It evaluates when called the first time:
 
-scala> lazy val even: Int => Boolean = ???
-even: Int => Boolean = <lazy>
+`scala> lazy val even: Int => Boolean = ???`
+`even: Int => Boolean = <lazy>`
 
-scala> even
-scala.NotImplementedError: an implementation is missing
+`scala> even`
+`scala.NotImplementedError: an implementation is missing`
 
 But returns the same result (in this case same instance of FunctionN) every time:
 
-lazy val even: Int => Boolean = _ % 2 == 0
-even eq even
-//Boolean = true
+`lazy val even: Int => Boolean = _ % 2 == 0`
+`even eq even`
+`//Boolean = true`
 
-lazy val test: () => Int = {
-  val r = util.Random.nextInt
-  () => r
-}
+`lazy val test: () => Int = {`
+  `val r = util.Random.nextInt`
+  `() => r`
+`}`
 
-test()
-// Int = -1068569869
-test()
-// Int = -1068569869 - same result
+`test()`
+`// Int = -1068569869`
+`test()`
+`// Int = -1068569869 - same result`
 
 Performance
 
